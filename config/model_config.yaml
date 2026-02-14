@@ -1,0 +1,29 @@
+# Model Configuration for Custom VLM Integration
+#
+# This config file defines model variants to register in VLMEvalKit.
+# Used by scripts/generate_registration.py to produce the exact code snippets.
+
+# Model family metadata
+model_family: "MyModel"
+module_file: "my_model"        # Python file name (without .py) in vlmeval/vlm/
+dict_name: "my_model_series"   # Dict variable name in vlmeval/config.py
+
+# Model variants to register
+variants:
+  - name: "MyModel-7B"
+    class_name: "MyModelAdapter"
+    model_path: "my-org/my-model-7b"
+    extra_kwargs: {}
+
+  - name: "MyModel-13B"
+    class_name: "MyModelAdapter"
+    model_path: "my-org/my-model-13b"
+    extra_kwargs:
+      max_new_tokens: 1024
+
+# VLMEvalKit integration settings
+adapter_type: "local"          # "local" or "api"
+interleave: false              # Whether model supports interleaved image+text
+allowed_types:                 # Content types the model handles
+  - "text"
+  - "image"
